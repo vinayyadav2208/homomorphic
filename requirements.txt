@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pymongo
+motor
+boto3
+opencv-python-headless
+tenseal
+torch
+torchvision
+numpy
+python-multipart
+python-dotenv
+pydantic
+pydantic-settings
+requests
+scipy
