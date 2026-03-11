@@ -24,9 +24,26 @@ from routes.video import router as video_router
 app.include_router(auth_router)
 app.include_router(video_router)
 
+
+@app.on_event("startup")
+async def startup_cleanup():
+    """
+    On every startup: remove any video records that have no plaintext_fingerprint.
+    These are old/corrupted records from before the pipeline fix — keeping them
+    would cause incorrect duplicate comparisons.
+    """
+    from database.mongodb_config.db import videos_collection
+    result = await videos_collection.delete_many({"plaintext_fingerprint": None})
+    if result.deleted_count > 0:
+        print(f"[Startup] Cleaned up {result.deleted_count} old video records with missing fingerprints.")
+    else:
+        print("[Startup] No stale video records found — DB is clean.")
+
+
 @app.get("/")
-def read_root():    
+def read_root():
     return {"message": "Video Copy Detection API is running"}
+
 
 if __name__ == "__main__":
     import uvicorn

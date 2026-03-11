@@ -20,4 +20,13 @@ Thumbs.db
 
 # IDEs
 .vscode/
-.idea/
+# Cryptography
+backend/encryption/he_context.bin
+
+# Temporary Files
+backend/temp_*
+backend/temp_frame_*
+temp_*
+temp_frame_*
+backend/clear_videos.py
+backend/test_pipeline.py

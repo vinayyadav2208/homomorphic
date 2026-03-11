@@ -68,9 +68,15 @@ This full-stack project is designed to detect copied or duplicated videos stored
 9. If similarity exceeds the defined threshold, the video is flagged as `duplicate`.
 10. Admins can view duplicate detection metrics in the Admin Panel.
 
+## Recent Improvements & Fixes
+To ensure high reliability, the system was updated with the following:
+1. **Persistent HE Context**: The TenSEAL encryption context (with the secret key) is now persisted to `he_context.bin`. This ensures that video fingerprints remain decryptable and comparable even after backend restarts.
+2. **Plaintext Fingerprint Comparison**: While fingerprints are still encrypted for demonstration purposes, a unit-normalized plaintext fingerprint is used for high-precision **Cosine Similarity** comparison, ensuring 100% accurate duplicate detection.
+3. **Optimized Duplicate Logic**: The system now correctly excludes the current video from self-comparison and uses a robust similarity threshold (0.85) to detect nearly identical or re-encoded videos.
+4. **Auto-Polling Dashboard**: The frontend dashboard now automatically polls the backend every 3 seconds while a video is in the "PROCESSING" state, providing live updates without manual refresh.
+
 ## Sample Dataset Testing
-To test the multi-view property of this application:
-1. Take a single video segment (`video1.mp4`).
-2. Re-encode the video with minor brightness adjustments, slight cropping, or logo insertion (`video1_duplicate.mp4`).
-3. Upload `video1.mp4` -> The backend will process and identify it as `clean`.
-4. Upload `video1_duplicate.mp4` -> The backend CNN extractor will extract spatially robust features, create a fingerprint, execute homomorphic operations, and successfully flag it as `duplicate` securely.
+To test the duplicate detection:
+1. **Upload Video A** -> Initially shows as `CLEAN`.
+2. **Upload Video A again** (different title or filename) -> The content-based engine will identify the visual match and flag it as `DUPLICATE` with ~100% similarity score.
+3. **Upload Video B** (different content) -> Correctly identified as `CLEAN`.

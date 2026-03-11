@@ -19,6 +19,16 @@ const Dashboard = () => {
     fetchVideos();
   }, [user]);
 
+  // Auto-refresh while any video is still processing
+  useEffect(() => {
+    const hasProcessing = videos.some(v => v.status === 'processing');
+    if (!hasProcessing) return;
+    const interval = setInterval(() => {
+      fetchVideos();
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [videos]);
+
   const fetchVideos = async () => {
     try {
       const response = await axios.get(`http://localhost:8000/videos/user/${user.id}`);
